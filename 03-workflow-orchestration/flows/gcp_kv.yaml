@@ -6,7 +6,7 @@ tasks:
     type: io.kestra.plugin.core.kv.Set
     key: GCP_PROJECT_ID
     kvType: STRING
-    value: kestra_sandbox #to be replaced with your GCP project id
+    value: kestra_sandbox #to be replaced with the GCP project id
   
   - id: gcp_location
     type: io.kestra.plugin.core.kv.Set
