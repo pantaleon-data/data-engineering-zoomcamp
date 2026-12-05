@@ -3,7 +3,7 @@
 ## Purpose
 
 Move from running scripts by hand to building automated, repeatable pipelines.
-This module covers scheduling, retries, and backfills with [Kestra].
+This module covers scheduling, retries, and backfills with Kestra.
 
 ## What I Learned
 
@@ -24,12 +24,11 @@ This module covers scheduling, retries, and backfills with [Kestra].
 ├── flows/
 │   ├── gcp_kv_setup.yaml
 │   ├── gcp.kv.yaml
-│   ├── [03_postgres_taxi_scheduled.yaml]
-│   └── [04_gcp_taxi.yaml]
-└── notes/
+│   ├── gcp_taxi_scheduled.yaml
+│   ├── nyc_taxi_to_postgres.yaml
+│   ├── nyc_taxi_to_postgres_scheduled.yaml
+│   └── gcp_taxi.yaml
 ```
-
-[Adjust this tree to match your real files.]
 
 ## Architecture
 
@@ -41,7 +40,7 @@ Orchestrator (scheduler + UI)
         +--> Load: Postgres  or  GCS -> BigQuery
 ```
 
-In the Zoomcamp, the orchestrator runs through Docker Compose with one container for the Kestra server and one for its Postgres database. [1338][1343]
+In the Zoomcamp, the orchestrator runs through Docker Compose with one container for the Kestra server and one for its Postgres database.
 
 ## How to Run
 
@@ -87,9 +86,8 @@ An orchestrator provides all of these.
 
 | Problem | Cause | Fix |
 |---|---|---|
-| [Flow fails at download] | [Wrong file URL or name] | [Corrected the template variable] |
-| [Duplicate rows after re-run] | [Load was not idempotent] | [Used a staging table plus a merge] |
-| [Cloud tasks fail] | [No valid GCP credentials or billing] | [Deferred the GCP flows] |
+| Flow fails at download | [Wrong file URL or name] | Corrected the template variable |
+| Duplicate rows after re-run | Load was not idempotent | Used a staging table plus a merge |
 
 ## Secrets
 
