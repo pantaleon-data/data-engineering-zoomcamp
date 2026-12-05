@@ -1,4 +1,5 @@
 *.parquet
+*.python-version
 
 /exec -l/
 
