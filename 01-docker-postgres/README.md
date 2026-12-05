@@ -29,7 +29,7 @@ By the end, NYC taxi data is loaded from a file into a PostgreSQL database runni
 ├── ingest_zones_data.py
 ├── taxi_data.ipynb
 ├── zones_data.ipynb
-├── sql_refresher.md
+└── sql_refresher.md
 ```
 
 | File | Purpose |
@@ -42,13 +42,13 @@ By the end, NYC taxi data is loaded from a file into a PostgreSQL database runni
 ## Architecture
 
 ```text
-Taxi data file (CSV/Parquet)
+Taxi data file (CSV)
         |
         v
 Python ingestion container
         |
         v
-PostgreSQL container  <---- [pgAdmin container]
+PostgreSQL container  <---- pgAdmin container
         |
         v
 Docker volume (persistent storage)
@@ -122,9 +122,9 @@ docker compose down
 
 | Problem | Cause | Fix |
 |---|---|---|
-| [Port already in use] | [Another Postgres instance on 5432] | [Changed host port or stopped the other service] |
-| [Connection refused] | [Wrong host name] | [Used the service name inside Docker networks] |
-| [Parser or format error] | [File type did not match its extension] | [Checked the real file format before reading it] |
+| Port already in use | Another Postgres instance on 5432 | Changed host port or stopped the other service |
+| Connection refused | Wrong host name | Used the service name inside Docker networks |
+| Parser or format error | File type did not match its extension | Checked the real file format before reading it |
 
 ## Useful Commands
 
