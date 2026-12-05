@@ -3,7 +3,6 @@ import sys
 import time
 import urllib.request
 from google.cloud import storage
-from google.api_core.exceptions import NotFound
 from concurrent.futures import ThreadPoolExecutor
 
 BUCKET_NAME = "dezoomcamp_hw3_2025"
