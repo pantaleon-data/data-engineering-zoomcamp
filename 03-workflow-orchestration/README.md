@@ -95,4 +95,4 @@ Credentials such as GCP keys and database passwords belong in the orchestrator's
 
 ## Next
 
-Loaded data is analysed in [04-data-warehousing](/workspaces/Data-Engineering-Zoomcamp/04-data-warehouse).
+Loaded data is analysed in [04-data-warehousing](https://github.com/pantaleon-data/data-engineering-zoomcamp/blob/main/04-data-warehouse/README.md).
