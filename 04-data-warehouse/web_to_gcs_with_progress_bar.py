@@ -28,3 +28,74 @@ def download_with_progress(url: str, local_path: str, desc: str = "Downloading")
                     continue
                 size = f.write(chunk)
                 bar.update(size)
+
+def csv_to_parquet_with_progress(
+        csv_path: str, parquet_path: str, service_colour: str, chunksize: int = 100_000
+):
+    with gzip.open(csv_path, mode="rt") as f:
+        total_rows = sum(1 for _ in f) - 1 # minus the header
+    if total_rows <= 0:
+        raise ValueError("CSV appears to be empty")
+
+    dtypes = {
+        "VendorID": "Int64",
+        "RatecodeID": "Int64",
+        "PULocationID": "Int64",
+        "DOLocationID": "Int64",
+        "passenger_count": "Int64",
+        "payment_type": "Int64",
+        "trip_type": "Int64",  # only in green but ignored if missing column
+        "store_and_fwd_flag": "string",
+        "trip_distance": "float64",
+        "fare_amount": "float64",
+        "extra": "float64",
+        "mta_tax": "float64",
+        "tip_amount": "float64",
+        "tolls_amount": "float64",
+        "ehailfee": "float64",  # only in green but ignored if missing column
+        "improvement_surcharge": "float64",
+        "total_amount": "float64",
+        "congestion_surcharge": "float64"
+    }
+
+    if service_colour == "yellow":
+        parse_dates = ["tpep_pickup_datetime", "tpep_dropoff_datetime"]
+    else:
+        parse_dates = ["lpep_pickup_datetime", "lpep_dropoff_datetime"]
+
+    reader = pd.read_csv(
+        csv_path,
+        dtype=dtypes,
+        parse_dates=parse_dates,
+        compression="gzip",
+        chunksize=chunksize,
+        low_memory=False
+    )
+
+    writer = None
+
+    with tqdm(total=total_rows, unit='rows', desc=f"Converting {service_colour} CSV to Parquet") as bar:
+        for chunk in reader:
+            table = pa.Table.from_pandas(chunk)
+            if writer is None:
+                writer = pq.ParquetWriter(parquet_path, table.schema)
+            else:
+                table = table.cast(writer.schema)  # Ensure schema consistency
+
+            writer.write_table(table)
+            bar.update(len(chunk))
+
+        if writer is not None:
+            writer.close()
+
+def upload_to_gcs_with_progress(bucket: str, object_name: str, local_file: str):
+    storage.blob._MULTIPART_SIZE = 5 * 1024 * 1024  # Set multipart size to 5 MB
+    storage.blob._DEFAULT_CHUNKSIZE = 5 * 1024 * 1024  # Set default chunk size to 5 MB
+
+    client = storage.Client()
+    bucket_obj = client.bucket(bucket)
+    blob = bucket_obj.blob(object_name)
+
+    if blob.exists(client):
+        print(f"File {object_name} already exists in bucket {bucket}. Skipping upload.")
+        return
