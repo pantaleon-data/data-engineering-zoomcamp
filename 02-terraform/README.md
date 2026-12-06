@@ -130,3 +130,6 @@ Credentials and sensitive configuration should never be committed to the reposit
 Terraform state files, local Terraform directories, credential files, and sensitive variable files are excluded through `.gitignore` where appropriate.
 
 The project is intended to demonstrate infrastructure configuration while keeping authentication credentials separate from source-controlled code.
+
+### Next
+The next module [03-workflow-orchestration](https://github.com/pantaleon-data/data-engineering-zoomcamp/blob/main/03-workflow-orchestration/README.md) automates this workflow using Kestra
