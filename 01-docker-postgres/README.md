@@ -140,4 +140,4 @@ docker system prune        # clean unused resources
 
 ## Next
 
-The next module, [02-terraform](https;//github.com/pantaleon-data/data-engineering-zoomcamp/02-terraform), creates the cloud resources used later.
+The next module, [02-terraform](https;//github.com/pantaleon-data/data-engineering-zoomcamp/02-terraform/README.md), creates the cloud resources used later.
