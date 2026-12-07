@@ -1,7 +1,8 @@
 *.parquet
 *.python-version
 
-/exec -l/
+
+logs/
 
 # Terraform: local provider/module cache
 **/.terraform/
