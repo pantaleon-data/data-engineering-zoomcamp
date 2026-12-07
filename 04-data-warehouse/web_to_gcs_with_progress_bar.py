@@ -99,3 +99,46 @@ def upload_to_gcs_with_progress(bucket: str, object_name: str, local_file: str):
     if blob.exists(client):
         print(f"File {object_name} already exists in bucket {bucket}. Skipping upload.")
         return
+
+    file_size = os.path.getsize(local_file)
+
+    with open(local_file, "rb") as f:
+        with tqdm.wrapattr(
+            f,
+            "read",
+            total=file_size,
+            miniters=1,
+            unit="B",
+            unit_scale=True,
+            unit_divisor=1024,
+            desc=f"uploading {os.path.basename(local_file)}"
+        ) as wrapped_file:
+            blob.upload_from_file(
+                wrapped_file,
+                size=file_size
+            )
+    print(f"Uploading to GCS: gs://{bucket}/{object_name}")
+
+def web_to_gcs(year, service):
+    client = storage.Client()
+    bucket_obj = client.bucket(BUCKET)
+
+    for i in tqdm(range(12), desc=f"{service} {year}", unit="month"):
+       month = f"{i + 1:02d}"
+
+       csv_file_name = f"{service}_tripdata_{year}-{month}.csv.gz"
+       parquet_file_name = csv_file_name.replace(".csv.gz", ".parquet")
+       object_name = f"{service}/{parquet_file_name}"
+
+       # check if parquet is already in GCS
+       blob = bucket_obj.blob(object_name)
+       if blob.exists(client):
+           print(f"File {object_name} already exists in bucket {BUCKET}. Skipping download and conversion.")
+           continue
+
+       # check if csv is already downloaded locally
+       if os.path.exists(csv_file_name):
+           print(f"File {csv_file_name} already exists locally. Skipping download.")
+       else:
+           request_url = f"{init_url}{service}/{csv_file_name}"
+           download_with_progress(request_url, csv_file_name, desc=f"Downloading {csv_file_name
