@@ -79,4 +79,4 @@ Partitioned + clustered table -> sorted within partitions
 | Schema mismatch on load | Column types differ between files | Defined the schema explicitly |
 
 ## Next
-[05-analytics-engineering](/workspaces/Data-Engineering-Zoomcamp/05-analytics-engineering)
+[05-analytics-engineering](https://www.github.com/pantaleon-data/data-engineering-zoomcamp/blob/main/05-analytics-engineering/README.md)
