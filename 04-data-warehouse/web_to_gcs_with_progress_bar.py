@@ -124,21 +124,33 @@ def web_to_gcs(year, service):
     bucket_obj = client.bucket(BUCKET)
 
     for i in tqdm(range(12), desc=f"{service} {year}", unit="month"):
-       month = f"{i + 1:02d}"
+        month = f"{i + 1:02d}"
 
-       csv_file_name = f"{service}_tripdata_{year}-{month}.csv.gz"
-       parquet_file_name = csv_file_name.replace(".csv.gz", ".parquet")
-       object_name = f"{service}/{parquet_file_name}"
+        csv_file_name = f"{service}_tripdata_{year}-{month}.csv.gz"
+        parquet_file_name = csv_file_name.replace(".csv.gz", ".parquet")
+        object_name = f"{service}/{parquet_file_name}"
 
-       # check if parquet is already in GCS
-       blob = bucket_obj.blob(object_name)
-       if blob.exists(client):
-           print(f"File {object_name} already exists in bucket {BUCKET}. Skipping download and conversion.")
-           continue
+        # check if parquet is already in GCS
+        blob = bucket_obj.blob(object_name)
+        if blob.exists(client):
+            print(f"File {object_name} already exists in bucket {BUCKET}. Skipping download and conversion.")
+            continue
 
-       # check if csv is already downloaded locally
-       if os.path.exists(csv_file_name):
-           print(f"File {csv_file_name} already exists locally. Skipping download.")
-       else:
-           request_url = f"{init_url}{service}/{csv_file_name}"
-           download_with_progress(request_url, csv_file_name, desc=f"Downloading {csv_file_name
+        # check if csv is already downloaded locally
+        if os.path.exists(csv_file_name):
+            print(f"File {csv_file_name} already exists locally. Skipping download.")
+        else:
+            request_url = f"{init_url}{service}/{csv_file_name}"
+            download_with_progress(request_url, csv_file_name, desc=f"Downloading {csv_file_name}")
+
+         # check if parquet is already created locally
+        if os.path.exists(parquet_file_name):
+            print(f"{parquet_file_name} already exists locally. Skipping conversion.")
+        else:
+            csv_to_parquet_with_progress(csv_file_name, parquet_file_name, service)
+            print(f"Parquet file {parquet_file_name} created successfully.")
+
+        # upload with per-byte progress bar
+        upload_to_gcs_with_progress(BUCKET, object_name, parquet_file_name)
+
+web_to_gcs("2019", "yellow")
