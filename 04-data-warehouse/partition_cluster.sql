@@ -53,7 +53,12 @@ FROM `taxi-rides-ny.nytaxi.external_yellow_tripdata`;
 
 -- scans ~1.1gb of data
 SELECT COUnt(*) AS trips
-FROM FROM `taxi-rides-ny.nytaxi.yellow_non_partitioned`
+FROM `taxi-rides-ny.nytaxi.yellow_non_partitioned`
 WHERE DATE(tpep_pickup_datetime) BETWEEN '2019-06-01' AND '2019-06-30'
     AND VendorID=1;
 
+-- scans ~865mb of data
+SELECT COUNT(*) AS trips
+FROM `taxi-rides-ny.nytaxi.yellow_partition_cluster`
+WHERE DATE(tpep_pickup_datetime) BETWEEN '2019-06-01' AND '2019-06-30'
+    AND VendorID=1;
