@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_green_tripdata
+    description: |
+      Cleaned green taxi trips. Columns are renamed to snake_case, 
+      types are cast explicitly and rows with no vendor are removed.
+    columns:
+      - name: vendor_id
+        description: Code for the provider that recorded the trip
+        data_tests:
+          - not_null
+      
+      - name: pickup_datetime
+        description: When the meter was engaged
+        data_tests:
+          - not_null
+      
+      - name: dropoff_datetime
+        description: When the meter was diengaged
+
+      - name: pickup_location_id
+        description: TLC taxi zone where the trip started
+
+      - name: dropoff_location_id
+        description: TLC taxi zone where the trip ended
+
+      - name:  payment_type
+        description: How the passenger paid
+        data_test:
+          - accepted_values:
+              arguments:
+                values: [1,2,3,4,5,6]
+              config:
+                severity: warn
+  
+  - name: stg_yellow_tripdata
+    description: >
+      Cleaned yellow taxi trips. Same columns as the green model,
+      with placeholder values for the green-only fields.
+    columns:
+      - name: vendor_id
+        description: Code for the provider that recorded the trip
+        data_tests:
+        - not_null
+      
+      - name: pickup_datetime
+        description: When the meter was engaged
+        data_tests:
+          - not_null
+      
+      - name: payment_type
+        description: How the passenger paid
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1,2,3,4,5,6]
+              config:
+                severity: warn
+    

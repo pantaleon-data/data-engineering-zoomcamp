@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw_data
+    description: Raw NYC taxi trips loaded into DuckDB
+    database: taxi_rides_ny
+    schema: prod
+    tables:
+      - name: green_tripdata
+        description: Raw green taxi trip records (Jan-March)
+      - name: yellow_tripdata
+        description: Raw yellow taxi trip records (Jan-March)
