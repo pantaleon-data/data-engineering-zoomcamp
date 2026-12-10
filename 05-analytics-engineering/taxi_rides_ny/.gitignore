@@ -3,3 +3,12 @@ target/
 dbt_packages/
 logs/
 .env
+
+# Data directory
+data/
+
+*.duckdb
+*.duckdb.wal
+.venv/
+*.csv
+*.csv.gz
