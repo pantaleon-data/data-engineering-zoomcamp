@@ -4,6 +4,10 @@
 
 logs/
 
+# DuckDB 
+*.duckdb
+*.duckdb.wal
+
 # Terraform: local provider/module cache
 **/.terraform/
 .terraform/

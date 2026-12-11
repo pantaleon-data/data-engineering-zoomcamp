@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: int_trips_unioned
-    description: Green adn Yellow trips combined, with a generated trip_id
+    description: Green and Yellow trips combined, with a generated trip_id
     cplumns:
       - name: trip_id
         description: Hash of vendor, pickup/dropoff time and locations, and service type
