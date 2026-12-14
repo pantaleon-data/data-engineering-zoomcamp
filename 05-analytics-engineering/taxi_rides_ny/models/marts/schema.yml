@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_zones
+    description: Taxi zone lookup, one row per zone, built from the taxi_zone_lookup seed
+    columns:
+      - name: location_id
+        description: Primary key, the TLC taxi zone ID
+        data_tests:
+          - unique
+          - not_null
+      - name: borough
+        description: NYC borough the zone belongs to
+      - name: zone
+        description: Zone name
+      - name: service_name
+        description: Service zone category
+  
+  - name: fct_trips
+    description: >
+      One row per taxi trip, with green and yellow combined, duplicates removed 
+      and pickup and dropoff zones joined in.
+    columns:
+      - name: trip_id
+        description: Primary key, a hash of the trip's identifying fields
+        data_tests:
+          - unique
+          - not_null
+      - name: service_type
+        description: Green or Yellow
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Green', 'Yellow']
+      - name: pickup_zone
+        description: Name of the pickup zone
+        data_tests:
+          - not_null
+      - name: dropoff_zone
+        description: Name of the dropoff zone
+        data_tests:
+          - not_null
+      - name: payment_type_description
+        description: Readable payment type
+      
