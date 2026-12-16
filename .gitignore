@@ -1,7 +1,6 @@
 *.parquet
 *.python-version
 
-
 logs/
 
 # DuckDB 
@@ -253,3 +252,4 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+.bruin.yml
