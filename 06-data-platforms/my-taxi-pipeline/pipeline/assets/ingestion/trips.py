@@ -2,10 +2,11 @@
 name: ingestion.trips
 type: python
 image: python:3.11
+connection: duckdb-default
 
 materialization:
   type: table
-    strategy: append
+  strategy: append
 
 columns:
   - name: pickup_datetime
@@ -15,6 +16,7 @@ columns:
     type: timestamp
     description: "When the meter was diengaged"
 @bruin"""
+
 import os
 import json
 from datetime import datetime
@@ -49,7 +51,7 @@ def materialize():
   if isinstance(taxi_types, str):
     taxi_types = [taxi_types]
 
-    months = get_months(start_date, end_date)
+  months = get_months(start_date, end_date)
 
   dataframes = []
 
@@ -59,13 +61,13 @@ def materialize():
         "https://d37ci6vzurychx.cloudfront.net/trip-data/"
         f"{taxi_type}_tripdata_{year}-{month:02d}.parquet"
       )
-      print(f"Downloadin: {url}")
+      print(f"Downloading: {url}")
       
       df = pd.read_parquet(url, engine="pyarrow")
 
       df["pickup_datetime"] = pd.to_datetime(
         df["lpep_pickup_datetime"]
-        if "lpep_prickup_datetime" in df.columns
+        if "lpep_pickup_datetime" in df.columns
         else df["tpep_pickup_datetime"]
       )
 
@@ -82,10 +84,10 @@ def materialize():
   if not dataframes:
     raise ValueError("No trip data was downloaded")
 
-    final_dataframe = pd.concat(dataframes, ignore_index=True)
+  final_dataframe = pd.concat(dataframes, ignore_index=True)
 
-    print("DEBUG - Dataframe Shape: ", final_dataframe.shape)
-    print("DEBUG - Dataframe Columns: ", final_dataframe.columns)
-    print("DEBUG - First Five Rows: ", final_datafram.head())
+  print("DEBUG - Dataframe Shape: ", final_dataframe.shape)
+  print("DEBUG - Dataframe Columns: ", final_dataframe.columns)
+  print("DEBUG - First Five Rows: ", final_dataframe.head())
 
-    return final_dataframe
+  return final_dataframe
