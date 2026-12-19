@@ -2,7 +2,7 @@
   "servers": {
     "bruin": {
       "type": "stdio",
-      "command": "bruin",
+      "command": "/home/codespace/.local/bin/bruin",
       "args": [
         "mcp"
       ]
