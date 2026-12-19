@@ -147,3 +147,6 @@ The agent answered the questions listed in the Results table above.
 
 - `.bruin.yml` and `*.duckdb` are in `.gitignore`, because they hold local connection details and large, rebuildable data.
 - My `.gitignore` rules name specific files instead of using `*.json`, so config files like `mcp.json` can be committed.
+
+## Not Covered
+- Bruin Cloud (hosted deployment).
